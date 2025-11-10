@@ -8,7 +8,7 @@ export default function Header() {
   return (
     <header className="flex justify-between items-center mb-5 p-4 bg-slate-100 rounded-lg shadow-sm">
       <h1 className="text-2xl font-bold text-slate-800">Course Manager</h1>
-      <nav className="space-x-4">
+      <div className="space-x-4">
         <Link to="/" className="text-blue-600 hover:text-blue-800 font-medium">
           Courses
         </Link>
@@ -19,7 +19,7 @@ export default function Header() {
         >
           My Enrollments
         </Link>
-      </nav>
+      </div>
       <div className="flex items-center space-x-2">
         <label className="text-slate-700 font-medium">User:</label>
         <select

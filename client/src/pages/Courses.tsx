@@ -4,41 +4,22 @@ import { fetchCourses, enroll } from "../api";
 type Course = { id: number; title: string; description?: string };
 
 const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="space-y-6 max-w-4xl mx-auto">{children}</div>
+  <main className="space-y-6 max-w-4xl mx-auto">{children}</main>
 );
 
 export default function Courses() {
   const [courses, setCourses] = useState<Course[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    fetchCourses()
-      .then((c) => setCourses(c))
-      .catch((e) => setError(String(e)))
-      .finally(() => setLoading(false));
+    fetchCourses();
   }, []);
 
   const handleEnroll = async (courseId: number) => {
-    setError(null);
     const userId = Number(localStorage.getItem("userId") ?? "1");
-    try {
-      await enroll(userId, courseId);
-      alert("Enrolled successfully — check My Enrollments");
-    } catch (e: any) {
-      setError(e.message);
-    }
+    await enroll(userId, courseId);
+    alert("Enrolled successfully — check My Enrollments");
   };
 
-  if (loading)
-    return <p className="text-blue-600 text-lg">Loading courses...</p>;
-  if (error)
-    return (
-      <p className="text-red-600 bg-red-50 p-3 rounded-md border border-red-200">
-        Error: {error}
-      </p>
-    );
   if (!courses) return null;
 
   return (

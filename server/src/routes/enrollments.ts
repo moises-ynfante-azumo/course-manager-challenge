@@ -6,12 +6,10 @@ const router = Router();
 // POST /api/enroll  { userId, courseId }
 router.post("/", async (req, res) => {
   const { userId, courseId } = req.body;
-  if (!userId || !courseId)
-    return res.status(400).json({ error: "userId and courseId required" });
 
   try {
     const enrollment = await prisma.enrollment.create({
-      data: { userId: Number(userId), courseId: Number(courseId) },
+      data: { userId: userId, courseId: courseId },
     });
     res.status(201).json(enrollment);
   } catch (err: any) {
@@ -27,7 +25,7 @@ router.post("/", async (req, res) => {
 
 // GET /api/enroll/user/:id -> enrolled courses for a user
 router.get("/user/:id", async (req, res) => {
-  const userId = Number(req.params.id);
+  const userId = req.params.id as any;
   try {
     const enrollments = await prisma.enrollment.findMany({
       where: { userId },

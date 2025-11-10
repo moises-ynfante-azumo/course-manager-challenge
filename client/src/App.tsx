@@ -6,7 +6,7 @@ import Header from "./components/Header";
 
 export default function App() {
   return (
-    <div className=" mx-auto p-6 bg-gray-50 min-h-screen">
+    <div className="mx-auto md:p-6 bg-gray-50 min-h-screen">
       <Header />
       <Routes>
         <Route path="/" element={<Courses />} />

@@ -7,40 +7,22 @@ type Enrollment = {
 };
 
 const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="space-y-6 max-w-4xl mx-auto">{children}</div>
+  <main className="space-y-6 max-w-4xl mx-auto">{children}</main>
 );
 
 export default function MyEnrollments() {
   const [enrollments, setEnrollments] = useState<Enrollment[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const load = async () => {
-    setLoading(true);
-    setError(null);
     const userId = Number(localStorage.getItem("userId") ?? "1");
-    try {
-      const data = await fetchEnrollments(userId);
-      setEnrollments(data);
-    } catch (e: any) {
-      setError(String(e));
-    } finally {
-      setLoading(false);
-    }
+    const data = await fetchEnrollments(userId);
+    setEnrollments(data);
   };
 
   useEffect(() => {
     load();
   }, []);
 
-  if (loading)
-    return <p className="text-blue-600 text-lg">Loading enrollments...</p>;
-  if (error)
-    return (
-      <p className="text-red-600 bg-red-50 p-3 rounded-md border border-red-200">
-        {error}
-      </p>
-    );
   if (!enrollments) return null;
 
   return (
