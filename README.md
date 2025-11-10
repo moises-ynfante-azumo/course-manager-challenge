@@ -11,7 +11,7 @@ Candidates should implement or extend this mini full-stack app to allow users to
 - Monorepo using pnpm workspaces (`client/` and `server/`) — recommended to run with pnpm.
 - Prisma schema and seed script that creates two users (Alice, Bob) and three courses.
 - Express REST API for courses and enrollments.
-- React + Vite frontend with pages for listing courses and viewing the current user enrollments.
+- React + Vite + TailwindCSS frontend with pages for listing courses and viewing the current user enrollments.
 
 ## Setup (local)
 
@@ -56,6 +56,6 @@ Build or extend the app to satisfy the following:
 ### Rules:
 
 - AI assistance must be disabled.
-- Must share the screen.
+- Must share the full screen.
 - Browsing the web for documentation or help is allowed.
 - Installing any other dependency is allowed.
