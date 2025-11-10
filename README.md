@@ -17,7 +17,7 @@ Candidates should implement or extend this mini full-stack app to allow users to
 
 Prereqs: Node.js (v18+), pnpm, Docker or PostgreSQL running locally.
 
-1. Clone repo and `cd course-manager-challenge`
+1. Clone repo, checkout to the specific branch if applicable, and `cd course-manager-challenge`
 2. Copy `.env.example` to `server/.env` and adjust `DATABASE_URL` if necessary.
 3. From repo root: `pnpm install`
 4. Install [Docker](https://www.docker.com/products/docker-desktop) if necessary then start the PostgreSQL container:
