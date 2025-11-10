@@ -6,7 +6,7 @@ import Header from "./components/Header";
 
 export default function App() {
   return (
-    <div style={{ maxWidth: 800, margin: "0 auto", padding: 20 }}>
+    <div className=" mx-auto p-6 bg-gray-50 min-h-screen">
       <Header />
       <Routes>
         <Route path="/" element={<Courses />} />
