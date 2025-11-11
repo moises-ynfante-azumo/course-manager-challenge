@@ -30,7 +30,6 @@ docker compose up
 
 ```bash
 cd server
-pnpm prisma:generate
 pnpm prisma:migrate
 pnpm seed
 ```

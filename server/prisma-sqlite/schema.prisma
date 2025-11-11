@@ -1,0 +1,32 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "sqlite"
+    url      = env("SQLITE_DATABASE_URL")
+}
+
+model User {
+    id          Int          @id @default(autoincrement())
+    name        String
+    enrollments Enrollment[]
+}
+
+model Course {
+    id          Int          @id @default(autoincrement())
+    title       String
+    description String?
+    enrollments Enrollment[]
+}
+
+model Enrollment {
+    id       Int @id @default(autoincrement())
+    userId   Int
+    courseId Int
+
+    user   User   @relation(fields: [userId], references: [id])
+    course Course @relation(fields: [courseId], references: [id])
+
+    @@unique([userId, courseId])
+}
